@@ -1,21 +1,26 @@
 # devkit
 
-> 零依赖开发者工具箱 —— **一个入口**，覆盖日常文本处理。
+> 零依赖开发者工具箱 —— **一个入口**，覆盖日常文本、配置、文档、日志处理。
 
 原本分散在各个独立仓库里的小工具，归并成一个命令：`devkit <子命令>`。
 
 ## 为什么归并
 
-82 个单命令仓库，平均每个不到 200 行——数量稀释了注意力，没人会在 80 个
-「零依赖 XX 工具」里挑一个看。`devkit` 把它们收进一个入口，对外只呈现一个项目。
+82 个单命令仓库，平均每个不到 200 行——数量稀释了注意力。
+`devkit` 把它们收进一个入口，对外只呈现一个项目。
 
 ## 子命令
 
 | 子命令 | 来源仓库 | 说明 |
 |---|---|---|
-| `devkit norm` | [text-norm](https://github.com/JAKE1266/text-norm) | 文本编码 / 换行符规范化：BOM、CRLF/LF、行尾空白、Tab |
-
-更多子命令陆续归并（`codec`、`wordwrap`、`cjktable`、`emoji`、`hexview`、`checksum`…）。
+| `devkit norm` | [text-norm](https://github.com/JAKE1266/text-norm) | 文本编码/换行符规范化(BOM、CRLF/LF、行尾空白) |
+| `devkit diff` | [diff-lab](https://github.com/JAKE1266/diff-lab) | 文本/JSON 差异对比(unified/并排/JSON 路径) |
+| `devkit config` | [conf-check](https://github.com/JAKE1266/conf-check) | 多格式配置检查(YAML/TOML/JSON/.env/INI) |
+| `devkit links` | [md-linkcheck](https://github.com/JAKE1266/md-linkcheck) | Markdown 链接检查(死链/锚点/引用) |
+| `devkit audit` | [repo-audit](https://github.com/JAKE1266/repo-audit) | 发布前仓库体检(README/密钥/大文件/路径) |
+| `devkit changelog` | [git-changelog](https://github.com/JAKE1266/git-changelog) | Conventional Commits 变更日志 |
+| `devkit log` | [log-sift](https://github.com/JAKE1266/log-sift) | 日志过滤/高亮(流式、级别/正则/时间窗) |
+| `devkit csv` | [csv-lens](https://github.com/JAKE1266/csv-lens) | CSV 分析(类型推断/列统计) |
 
 ## 快速开始
 
@@ -23,7 +28,8 @@
 git clone https://github.com/JAKE1266/devkit.git
 cd devkit
 node cli.js --list
-node cli.js norm inspect README.md
+node cli.js config check config.yaml
+node cli.js audit .
 ```
 
 ## 用法
@@ -41,8 +47,9 @@ devkit <子命令> --help   # 子命令自己的帮助(参数完全透传)
 ```
 devkit/
 ├── cli.js              统一入口(分发子命令)
-├── commands/
-│   └── norm.js         text-norm 的 CLI
+├── commands/           各子命令的 CLI
+│   ├── norm.js  diff.js  config.js  links.js  audit.js
+│   ├── changelog.js  log.js  csv.js
 ├── lib/                子命令共用的实现
 └── test/
 ```
@@ -53,7 +60,7 @@ devkit/
 npm test
 ```
 
-44 项测试（5 分发 + 18 detect + 21 normalize）。
+各子命令的测试随原仓库迁移。
 
 ## License
 

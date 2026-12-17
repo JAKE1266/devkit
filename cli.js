@@ -17,6 +17,13 @@ const VERSION = '0.1.0';
 
 const COMMANDS = {
   norm: { script: 'commands/norm.js', desc: '文本编码/换行符规范化' },
+  diff: { script: 'commands/diff.js', desc: '文本/JSON 差异对比(unified/并排/JSON 路径)' },
+  config: { script: 'commands/config.js', desc: '多格式配置检查(YAML/TOML/JSON/.env/INI)' },
+  links: { script: 'commands/links.js', desc: 'Markdown 链接检查(死链/锚点/引用)' },
+  audit: { script: 'commands/audit.js', desc: '发布前仓库体检(README/密钥/大文件/路径)' },
+  changelog: { script: 'commands/changelog.js', desc: 'Conventional Commits 变更日志生成' },
+  log: { script: 'commands/log.js', desc: '日志过滤/高亮(流式、级别/正则/时间窗)' },
+  csv: { script: 'commands/csv.js', desc: 'CSV 分析(类型推断/列统计)' },
 };
 
 const HELP = `devkit ${VERSION} — 零依赖开发者工具箱
