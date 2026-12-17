@@ -19,8 +19,13 @@ jobs:
         exclude:
           - os: windows-latest
             node: "18"
+          # macOS runners queue slowly on public repos; test one Node version
+          # there instead of three, so CI does not sit for 15+ minutes and get
+          # cancelled. Linux/Windows still cover 18/20/22.
           - os: macos-latest
             node: "18"
+          - os: macos-latest
+            node: "22"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
