@@ -21,6 +21,7 @@
 | `devkit changelog` | [git-changelog](https://github.com/JAKE1266/git-changelog) | Conventional Commits 变更日志 |
 | `devkit log` | [log-sift](https://github.com/JAKE1266/log-sift) | 日志过滤/高亮(流式、级别/正则/时间窗) |
 | `devkit csv` | [csv-lens](https://github.com/JAKE1266/csv-lens) | CSV 分析(类型推断/列统计) |
+| `devkit sub` | [subtitle-toolkit](https://github.com/JAKE1266/subtitle-toolkit) | 字幕处理(SRT/VTT/LRC 解析互转、平移/缩放/校验) |
 
 ## 快速开始
 

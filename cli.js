@@ -24,6 +24,7 @@ const COMMANDS = {
   changelog: { script: 'commands/changelog.js', desc: 'Conventional Commits 变更日志生成' },
   log: { script: 'commands/log.js', desc: '日志过滤/高亮(流式、级别/正则/时间窗)' },
   csv: { script: 'commands/csv.js', desc: 'CSV 分析(类型推断/列统计)' },
+  sub: { script: 'commands/sub.js', desc: '字幕处理(SRT/VTT/LRC 解析互转、平移/缩放/校验)' },
 };
 
 const HELP = `devkit ${VERSION} — 零依赖开发者工具箱
