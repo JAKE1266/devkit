@@ -12,20 +12,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Windows and macOS are in the matrix because path handling and line
-        # endings are exactly what a config tool gets wrong across platforms.
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # Windows is in the matrix because path handling and line endings are
+        # exactly what a config tool gets wrong across platforms. macOS hosted runners queue for 15+ minutes on public repos and then cancel,
+        # which turned every push red (devkit run 7); it is dropped deliberately.
+        os: [ubuntu-latest, windows-latest]
         node: ["18", "20", "22"]
         exclude:
           - os: windows-latest
             node: "18"
-          # macOS runners queue slowly on public repos; test one Node version
-          # there instead of three, so CI does not sit for 15+ minutes and get
-          # cancelled. Linux/Windows still cover 18/20/22.
-          - os: macos-latest
-            node: "18"
-          - os: macos-latest
-            node: "22"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
