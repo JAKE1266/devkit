@@ -4,6 +4,17 @@
 >
 > 全部项目索引（可按主题筛选、搜索）：<https://jake1266.github.io/portfolio-site/>
 
+> **English quick start** — Zero-dependency Node.js (≥18) CLI bundling 9 everyday developer tools into one entry point:
+> `devkit <command>` — `norm` (encoding/line-endings), `diff` (text/JSON diff), `config` (YAML/TOML/JSON/.env/INI validator & cross-format diff), `links` (Markdown broken-link checker), `audit` (pre-push repo audit), `changelog` (Conventional Commits release notes), `log` (log filter/highlight), `csv` (CSV stats), `sub` (SRT/VTT/LRC subtitle tools).
+>
+> ```bash
+> git clone https://github.com/JAKE1266/devkit.git && cd devkit
+> node cli.js --list                 # list all 9 subcommands
+> node cli.js config check config.yaml
+> ```
+>
+> 305 unit tests, MIT license. Full project index (searchable): https://jake1266.github.io/portfolio-site/
+
 原本分散在各个独立仓库里的小工具，归并成一个命令：`devkit <子命令>`。
 
 ## 为什么归并
